@@ -1,5 +1,89 @@
-.participants-page{
+.participants-page {
     background-color: #fff;
     height: 780px;
+    width: 440px;
     margin-left: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+.partipants-number {
+    margin-bottom: 35px;
+}
+
+.participant-header {
+    display: flex;
+    gap: 150px;
+}
+
+.participant-header button {
+    background-color: #fff;
+    border: none;
+    color: #BBBBBB;
+}
+
+.participant-info {
+    display: grid;
+    grid-template-columns: auto;
+    grid-template-rows: auto auto auto;
+    row-gap: 10%;
+}
+
+.participant-card {
+    max-width: 300px;
+    margin-left: 10%;
+
+}
+
+.birthdate {
+    grid-area: 1 / 1;
+    display: grid;
+    grid-template-rows: 1fr;
+    grid-template-columns: auto auto;
+}
+
+.birthdate strong {
+    grid-area: 1 / 1;
+}
+
+.birthdate span {
+    grid-area: 1 / 2;
+    justify-self: end;
+}
+
+.email {
+    grid-area: 2 / 1;
+    display: grid;
+    grid-template-rows: 1fr;
+    grid-template-columns: auto auto;
+}
+
+.email span {
+    grid-area: 1 / 2;
+    justify-self: end;
+}
+
+.email strong {
+    grid-area: 1 / 1;
+}
+
+.phone {
+    grid-area: 3 / 1;
+    display: grid;
+    grid-template-rows: 1fr;
+    grid-template-columns: auto auto;
+}
+
+.phone strong {
+    grid-area: 1 / 1;
+    justify-self: start;
+}
+
+.phone span {
+    grid-area: 1 / 2;
+    justify-self: end;
+}
+
+.submit-button{
+    justify-self: end;
 }

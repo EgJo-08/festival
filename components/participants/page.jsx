@@ -5,12 +5,13 @@ export default function Participants({ participants, removeParticipant }) {
     return (
 
         <section className="participants-page">
+            <div className="partipants-number">
             <h3>Your participants</h3>
             <h2>{participants.length} participant(s)</h2>
+            </div>
 
 
-
-            <div className="participants-section">
+            <div className="participant-section">
 
 
                 {participants.map((participant, index) => (
@@ -28,23 +29,23 @@ export default function Participants({ participants, removeParticipant }) {
                         </div>
 
                         <div className="participant-info">
-                            <p>
-                                <strong>Birthdate:</strong> {participant.birthdate}
+                            <p className="birthdate">
+                                <strong>Birthdate:</strong> <span>{participant.birthdate}</span>
                             </p>
 
-                            <p>
-                                <strong>Email:</strong> {participant.email}
+                            <p className="email">
+                                <strong>Email:</strong> <span>{participant.email}</span>
                             </p>
 
-                            <p>
-                                <strong>Phone:</strong> {participant.phone}
+                            <p className="phone">
+                                <strong>Phone:</strong> <span>{participant.phone}</span>
                             </p>
                         </div>
                     </div>
                 ))}
             </div>
-            <div>
-                <button>
+            <div className="submit-button">
+                <button >
                     submit -
                 </button>
             </div>
