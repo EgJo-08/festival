@@ -3,7 +3,7 @@
 import "./hjem.css";
 import MainImg from "../../images/main-img.png";
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Participants from "../participants/page"
 import Link from "next/link";
 
@@ -16,10 +16,29 @@ export default function EventSignupPage() {
     birthdate: "",
   });
 
+  const LOCAL_STORAGE_KEY = "festivalParticipants";
   const [participants, setParticipants] = useState([]);
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
 
+  useEffect(() => {
+    try {
+      const storedParticipants = localStorage.getItem(LOCAL_STORAGE_KEY);
+      if (storedParticipants) {
+        setParticipants(JSON.parse(storedParticipants));
+      }
+    } catch (error) {
+      console.error("Failed to read participants from localStorage:", error);
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(participants));
+    } catch (error) {
+      console.error("Failed to save participants to localStorage:", error);
+    }
+  }, [participants]);
 
   const validateField = (name, value) => {
     switch (name) {

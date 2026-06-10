@@ -1,18 +1,28 @@
-.home-section{
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-rows: 1fr;
-    position: relative;
-    
+.home-section {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+  position: relative;
+  min-height: 100vh;
 }
 
-.home-section .image{
-    grid-area: 1 / 1;
-    filter: blur(8px);
-    z-index: -1;
+.home-section .image {
+  grid-area: 1 / 1;
+  filter: blur(8px);
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.home-section div{
-    grid-area: 1 / 1;
-    z-index: 1;
+.home-section > div {
+  grid-area: 1 / 1;
+  z-index: 1;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .home-section {
+    min-height: auto;
+  }
 }

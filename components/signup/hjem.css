@@ -3,59 +3,60 @@
   padding: 0;
   box-sizing: border-box;
 }
- 
+
 .page {
   min-height: 100vh;
- 
   display: flex;
   justify-content: center;
   align-items: center;
- 
   padding: 40px;
- 
   background-size: cover;
   background-position: center;
   position: relative;
 }
- 
+
 .event-card {
-  max-width: 100%;
- 
+  width: min(1200px, 100%);
+  margin: auto;
   min-height: 700px;
- 
   display: flex;
+  flex-wrap: wrap;
   gap: 0;
- 
   background: white;
   overflow: hidden;
+  border-radius: 28px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.08);
 }
- 
+
 .poster {
-  min-width: 45%;
+  flex: 0 0 45%;
+  min-width: 320px;
   min-height: 700px;
   overflow: hidden;
 }
- 
+
 .poster-image,
 .poster img {
+  width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
- 
+
 .form-panel {
   background: #f7f7f7;
- 
   display: flex;
   flex-direction: column;
+  flex: 1;
+  min-width: 320px;
   min-height: 700px;
 }
- 
+
 .event-header {
   padding: 48px;
   border-bottom: 1px solid #e5e5e5;
 }
- 
+
 .subtitle {
   display: block;
   font-size: 12px;
@@ -64,89 +65,77 @@
   letter-spacing: 0.05em;
   color: #000000;
 }
- 
+
 .event-header h1 {
-  font-size: 30px;
+  font-size: clamp(2rem, 3vw, 3rem);
   margin-bottom: 24px;
   color: #111;
 }
- 
+
 .event-info {
   display: flex;
   flex-direction: column;
   gap: 12px;
- 
   font-size: 15px;
   color: #333;
 }
- 
+
 .signup-form {
   padding: 48px;
- 
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
- 
+
 .field {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
- 
+
 .field label {
   font-size: 16px;
   font-weight: 600;
   color: #111;
 }
- 
+
 .field input {
   width: 100%;
-  height: 42px;
- 
+  height: 46px;
   border: 1px solid #d9d9d9;
   border-radius: 10px;
- 
   padding: 0 16px;
   font-size: 16px;
- 
   background: white;
   color: black;
 }
- 
+
 .field input:focus {
   outline: none;
   border-color: #ff7a00;
 }
- 
+
 .add-btn {
   margin-top: 10px;
- 
   width: fit-content;
- 
   display: flex;
   align-items: center;
   gap: 18px;
- 
   border: none;
- 
   background: #ff7a00;
   color: white;
- 
   padding: 18px 30px;
   border-radius: 999px;
- 
   font-size: 18px;
   font-weight: 600;
- 
   cursor: pointer;
 }
- 
+
 .add-btn span {
   font-size: 30px;
   line-height: 1;
 }
- 
+
 .add-btn:hover {
   opacity: 0.9;
 }
@@ -160,13 +149,75 @@
 input.error-input {
   border: 1px solid red;
 }
- 
+
 @media (max-width: 1100px) {
   .event-card {
-    grid-template-columns: 1fr;
+    flex-direction: column;
+    min-height: auto;
   }
- 
+
   .poster {
-    min-height: 400px;
+    flex: none;
+    width: 100%;
+    min-height: 320px;
+  }
+
+  .form-panel {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding: 24px;
+  }
+
+  .event-header {
+    padding: 36px 24px;
+  }
+
+  .signup-form {
+    padding: 36px 24px;
+  }
+
+  .event-header h1 {
+    font-size: 2.2rem;
+  }
+
+  .event-info {
+    font-size: 14px;
+  }
+
+  .add-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 16px 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page {
+    padding: 18px;
+  }
+
+  .event-header {
+    padding: 24px 18px;
+  }
+
+  .signup-form {
+    padding: 24px 18px;
+  }
+
+  .field label {
+    font-size: 14px;
+  }
+
+  .field input {
+    height: 44px;
+  }
+
+  .add-btn {
+    font-size: 16px;
+    padding: 16px 20px;
   }
 }
