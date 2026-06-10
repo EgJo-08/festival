@@ -1,13 +1,13 @@
 import "../participants/participants.css"
-
+import Link from "next/link";
 
 export default function Participants({ participants, removeParticipant }) {
     return (
 
         <section className="participants-page">
             <div className="partipants-number">
-            <h3>Your participants</h3>
-            <h2>{participants.length} participant(s)</h2>
+                <h3>Your participants</h3>
+                <h2>{participants.length} participant(s)</h2>
             </div>
 
 
@@ -45,9 +45,9 @@ export default function Participants({ participants, removeParticipant }) {
                 ))}
             </div>
             <div className="submit-button">
-                <button >
-                    submit -
-                </button>
+                <Link href="/submitted">
+                    <button type="button">submit</button>
+                </Link>
             </div>
         </section>
 

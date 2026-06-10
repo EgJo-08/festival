@@ -150,6 +150,16 @@
 .add-btn:hover {
   opacity: 0.9;
 }
+
+.error {
+  color: red;
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
+
+input.error-input {
+  border: 1px solid red;
+}
  
 @media (max-width: 1100px) {
   .event-card {

@@ -1,0 +1,76 @@
+.submitted-section {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+  position: relative;
+  min-height: 100vh;
+}
+
+.submitted-section .image {
+  grid-area: 1 / 1;
+  filter: blur(8px);
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.submitted-section .submitted-card {
+  grid-area: 1 / 1;
+  z-index: 1;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 2.5rem 2rem;
+  width: min(90%, 30rem);
+  margin: auto;
+  text-align: center;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.submitted-section .submitted-icon {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 1.5rem;
+}
+
+.submitted-section .submitted-label {
+  margin: 0 0 0.75rem;
+  color: #777777;
+  letter-spacing: 0.24em;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.submitted-section .submitted-card h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.75rem, 2vw, 2.25rem);
+  line-height: 1.1;
+}
+
+.submitted-section .submitted-message {
+  margin: 0 auto;
+  max-width: 23rem;
+  color: #555555;
+  line-height: 1.75;
+}
+
+.submitted-section .submitted-button {
+  margin-top: 2rem;
+  background: #ff7300;
+  border: none;
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.submitted-section .submitted-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px rgba(255, 115, 0, 0.25);
+}
